@@ -29,7 +29,7 @@ public async Task TurnHandlerAsync(ITurnContext turn, CancellationToken cancella
        case ActivityTypes.Event:
           await StartEventActivityAsync(cancellationToken: cancellationToken);
        break;
-     }
+    }
 }
 
 
