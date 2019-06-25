@@ -75,6 +75,27 @@ private async Task StartMessageActivityAsync(CancellationToken cancellationToken
        // Se tutti questi controlli ritornano 'false' si prosegue con la creazione di una risposta più complessa
       // basata su LUIS e il contesto della conversazione
        await CreateScenarioResponseWithLuisAsync(luisServiceResult);
-}
-        
+}       
 ```
+
+Continiuamo con l'ultimo metodo chiamato da questa _Activity_ 
+
+```c#
+private async Task CreateScenarioResponseWithLuisAsync(LuisServiceResult luisServiceResult)
+{
+  IScenario currentScenario = await ScenarioRecognizer.ExtractCurrentScenarioAsync(luisServiceResult, _accessors, 
+          currentTurn);
+
+  // * Gestisce lo scenario in base al suo contesto  * //
+  await currentScenario.HandleScenarioStateAsync(currentTurn, _accessors, luisServiceResult);
+
+  // * Salva lo stato di questo turno nel cosmbosDB * //
+  await BotStateBuilder.BuildAndSaveBotStateContextContext(currentTurn, _accessors, luisServiceResult, currentScenario);
+
+ // * Salva lo stato nel MemoryStorage * //
+ await _accessors.SaveStateAsync(currentTurn);
+}
+```
+Uno Scenario ha in se un insieme di Dialoghi che potrà eseguire, dividere i dialoghi in base agli scenari, facilità molto la logica e la loro gestione.
+
+In altre pagine saranno disponibili ulteriori dettagli sull'interfaccia _IScenario_ e il _BotStateContext_
