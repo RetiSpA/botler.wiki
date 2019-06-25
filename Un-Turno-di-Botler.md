@@ -13,8 +13,8 @@ public async Task OnTurnAsync(ITurnContext turnContext, CancellationToken cancel
 Il TurnController si occupa di gestire tutte le possibili _ActivityTypes_ di un messaggio, vediamo ora l'_entry point_ di questa classe:
 
 ```c#
- public async Task TurnHandlerAsync(ITurnContext turn, CancellationToken cancellationToken = default(CancellationToken))
- {
+public async Task TurnHandlerAsync(ITurnContext turn, CancellationToken cancellationToken = default(CancellationToken))
+{
     currentTurn = turn;
     currentActivity = turn.Activity;
 
