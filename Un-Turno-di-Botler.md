@@ -39,4 +39,42 @@ public async Task TurnHandlerAsync(ITurnContext turn, CancellationToken cancella
 * Un _ActivityTypes.ConversationUpdate_ avviene all'inizio di una converazione o al suo restart, e qui che il bot manderà il suo messaggio di benvenuto
 * Un _ActivityTypes.Event_ sono tipologie presenti molto nella chat tipo Teams
 
-## Gestione di un Activity di tipo Message 
+## Gestione di un Activity di tipo Message
+Questa come possiamo immaginare è la parte principale del ChatBot, poichè è ovvio che la maggior parte dei messaggi sarà di questo tipo, ma vediamo come è gestita questa _Activity_
+
+```c#
+
+private async Task StartMessageActivityAsync(CancellationToken cancellationToken = default(CancellationToken))
+{
+      // Chiamamo le API di LUIS e creaimo un instanza con le informazioni utili provvenienti da LUIS.
+      LuisServiceResult luisServiceResult = await LuisServiceResultBuilder.CreateLuisServiceResult(currentTurn, _services, 
+                           cancellationToken);
+
+      // Controlliamo che nel messaggio non ci sia un intent di Interruzione della conversazione (Saluto, Richiesta info 
+      e.g)
+      if (await InterruptionRecognizer.InterruptionHandledAsync(luisServiceResult, currentTurn))
+      {
+          await _accessors.SaveStateAsync(currentTurn); // Salva lo stato nel MemoryStorage Locale
+          return;
+      }
+      
+      // Qui controlliamo invece se nel messaggio ci sia un un comando rapido da eseguire
+      if (await CommandRecognizer.ExecutedCommandFromLuisResultAsync(luisServiceResult, _accessors, currentTurn))
+      {
+          await _accessors.SaveStateAsync(currentTurn);
+          return;
+      }
+
+      // L'ultimo controllo riguarda il QnA: controlla se non ci sia una domanda a cui rispondere
+      if (await QnAController.AnsweredTurnUserQuestionAsync(currentTurn, _accessors, _services))
+      {
+          await _accessors.SaveStateAsync(currentTurn);
+          return;
+      }
+
+       // Se tutti questi controlli ritornano 'false' si prosegue con la creazione di una risposta più complessa
+      // basata su LUIS e il contesto della conversazione
+       await CreateScenarioResponseWithLuisAsync(luisServiceResult);
+}
+        
+```
