@@ -92,8 +92,8 @@ private async Task CreateScenarioResponseWithLuisAsync(LuisServiceResult luisSer
   // * Salva lo stato di questo turno nel cosmbosDB * //
   await BotStateBuilder.BuildAndSaveBotStateContextContext(currentTurn, _accessors, luisServiceResult, currentScenario);
 
- // * Salva lo stato nel MemoryStorage * //
- await _accessors.SaveStateAsync(currentTurn);
+  // * Salva lo stato nel MemoryStorage * //
+  await _accessors.SaveStateAsync(currentTurn);
 }
 ```
 Uno Scenario ha in se un insieme di Dialoghi che potrà eseguire, dividere i dialoghi in base agli scenari, facilità molto la logica e la loro gestione.
