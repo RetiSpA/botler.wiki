@@ -39,4 +39,4 @@ public async Task TurnHandlerAsync(ITurnContext turn, CancellationToken cancella
 * Un _ActivityTypes.ConversationUpdate_ avviene all'inizio di una converazione o al suo restart, e qui che il bot manderà il suo messaggio di benvenuto
 * Un _ActivityTypes.Event_ sono tipologie presenti molto nella chat tipo Teams
 
-## 
+## Gestione di un Activity di tipo Message 
