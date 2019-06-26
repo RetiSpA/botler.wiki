@@ -7,7 +7,7 @@
   - [Lettura del Contesto](https://github.com/RetiSpA/botler/wiki/Lettura-del-Contesto)
 * [Comandi Rapidi](https://github.com/RetiSpA/botler/wiki/Comandi-Rapidi)
   - [Aggiungere un Comando](https://github.com/RetiSpA/botler/wiki/Aggiungere-un-Comando)
-* [Hero Card]()
-  - [Aggiungere una Hero Card]()
+* [Hero Card](https://github.com/RetiSpA/botler/wiki/Hero-Card)
+  - [Aggiungere una Hero Card](https://github.com/RetiSpA/botler/wiki/Aggiungere-una-Hero-Card)
 
 
