@@ -5,5 +5,6 @@
 * [Contesto del Bot]()
   - [Scrittura del contesto]()
   - [Lettura del contesto]()
+  - [Gestione del Contesto]()
 
 
