@@ -5,6 +5,7 @@
 * [Contesto del Bot](https://github.com/RetiSpA/botler/wiki/Contesto-del-Bot)
   - [Scrittura del Contesto](https://github.com/RetiSpA/botler/wiki/Scrittura-del-Contesto)
   - [Lettura del Contesto](https://github.com/RetiSpA/botler/wiki/Lettura-del-Contesto)
-
+* [Comandi Rapidi]()
+  - [Aggiungere un Comando]()
 
 
