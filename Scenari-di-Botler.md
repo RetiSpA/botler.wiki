@@ -79,3 +79,5 @@ public static IScenario CheckLastDescriptionScenario(IScenario scenario, Descrip
     return scenario;
 }
 ```
+
+Per una lista aggiornata di Scenari attivi controllare : **Botler\Dialogs\Scenari**
