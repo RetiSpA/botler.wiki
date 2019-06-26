@@ -9,11 +9,31 @@ Esistono due classi astratte che estodono l'interfaccia IScenario:
 
 ### Casi in cui uno stato può cambiare
 1. _ExecutionScenario_ -> DescriptionScenario:
- Nel turno viene riconosciuto un TopIntent con Score > 0.75 , ma _EntityBoundReach_ ritorna 'false':
-```c#
+ Nel turno viene riconosciuto un TopIntent con Score > 0.75 , ma non ci sono tutte le entità necessarie.
 
-public bool EntityLowerBoundReach()
+Prendiamo un frammento di codice preso nel metodo nella classe
+```c#
+public static class ScenarioRecognizer
 {
-    return (ScenarioIntent.EntitiesCollected.Count >= ScenarioIntent.EntityLowerBound);
+   private static IScenario GetScenarioFromLuis(LuisServiceResult luisServiceResult, BotlerAccessors accessors, 
+     ITurnContext turn)
+}
+```
+
+```c#
+// Se è stato riconosciuto un (topIntent.Equals(RichiestaSupportoIntent) && (score >= 0.75))
+if (isASupportIntent(luisServiceResult))
+{
+   // Controlla se il turno e quindi il messaggio contiene le entità necessarie per continuare
+   // Crea e ritorna lo scenario Description relativo al supporto 
+    if (intent.EntitiesCollected.Count < intent.EntityLowerBound)
+    {
+         return ScenarioFactory.FactoryMethod(accessors, turn, SupportoDescription, intent);
+    }
+    // Altrimenti ritorna lo scenario Execution relativo
+    else
+    {
+         return ScenarioFactory.FactoryMethod(accessors, turn, Supporto, intent);
+    }
 }
 ```
