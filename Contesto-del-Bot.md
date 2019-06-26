@@ -1,5 +1,5 @@
 # Contesto del Bot
-Questa parte è stata l'ultima funzionalità aggiunta a Botler, per renderlo più un bot più flessibile e 'intelligente' nella conversazione, con l'aiuto dei due tipi di Scenario, siamo in grado di capire le azioni da svolgere ogni turno.
+Questa parte è stata l'ultima funzionalità aggiunta a Botler, per renderlo un bot più flessibile e 'intelligente' nella conversazione, con l'aiuto dei due tipi di Scenario, siamo in grado di capire le azioni da svolgere ogni turno.
 
 Quello che fa e salvare e leggere un file JSON di questo tipo, serializzato dalla classe [BotStateContext](https://github.com/RetiSpA/botler/blob/test-context/Botler/Models/BotStateContext.cs), il quale contiene tutte le informazioni utili per capire le azioni da compiere ogni turno.
 
