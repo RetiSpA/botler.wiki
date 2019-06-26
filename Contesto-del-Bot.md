@@ -3,6 +3,8 @@ Questa parte è stata l'ultima funzionalità aggiunta a Botler, per renderlo pi�
 
 Quello che fa e salvare e leggere un file JSON di questo tipo, serializzato dalla classe [BotStateContext](https://github.com/RetiSpA/botler/blob/test-context/Botler/Models/BotStateContext.cs), il quale contiene tutte le informazioni utili per capire le azioni da compiere ogni turno.
 
+I file JSON sono univocamente identificati dal loro _Conversation_ID_, poichè il contesto è su una singola conversazione.
+
 Ecco un esempio di 'stato' del bot salvato nel **CosmoDB**:
 
 ```js
