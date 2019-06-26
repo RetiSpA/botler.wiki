@@ -215,3 +215,31 @@ Vedere la classe _EntityFormatHelper_ per ulteriori dettagli, e aggiungere funzi
 
 Le entità vengono lette dal JSON provveniente da LUIS e deserializzate in classi Entity, percui qualche volta è necessario fare qualche passaggio aggiuntivo per avere un instanza completa e significativa, come per esempio accade con le stringhe di date testuali ( 24 giugno e.g) qui entrano in gioco Regex e funzioni relative alle Regex.
 
+#### Filtro delle entità dato un intento
+Questa parte è fondamentale per evitare duplicati, cosa già evitata creando come tipo effettivo delle _ICollection<Entity>_ presenti in Intent e quindi negli Scenari, come _HashSet<Entity>_, ma potremmo trovarci comunque in situazioni dove l'utente inserisce entità che non servono per l'intento che vuole svolgere e quindi non andrebbero considerate, quindi ogni dialogo e ogni scenario Description usa questo metodo per evitare entità 'inutili'
+```c#
+        public static ICollection<Entity> EntityFilterByIntent(string intentName, ICollection<Entity> entitiesCollected)
+        {
+            ISet<Entity> set = new HashSet<Entity>();
+
+            foreach (var ent in entitiesCollected)
+            {
+                if (OutlookIntents.Contains(intentName) && OutlookEntities.Contains(ent.Type))
+                {
+                    set.Add(ent);
+                }
+
+                if (ParkingIntents.Contains(intentName) && ParkingEntities.Contains(ent.Type))
+                {
+                    set.Add(ent);
+                }
+
+                if (SupportIntents.Contains(intentName) && (SupportEntities.Contains(ent.Text) || SupportEntities.Contains(ent.Type)))
+                {
+                    set.Add(ent);
+                }
+            }
+
+            return set;
+        }
+```
